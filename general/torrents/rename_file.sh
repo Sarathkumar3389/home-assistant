@@ -1,10 +1,14 @@
 #!/bin/bash
 set -uo pipefail  # remove -e so script doesn't exit on harmless find errors
 
-SRC="/mnt/sda1/download_done"
-TARGET_DIR=$SRC
+# Usage: ./rename_file.sh /source/folder
 
-echo "=== Items that will be renamed (folders + files) ==="
+if [[ $# -ne 1 ]]; then
+    echo "Usage: $0 /source/folder "
+    exit 1
+fi
+
+TARGET_DIR="$1"
 
 count=0
 echo "=== Preview ==="
@@ -75,6 +79,7 @@ if [[ "$confirm" != "y" ]]; then
     exit 0
 fi
 
+
 echo
 echo "=== Renaming folders (deepest first) ==="
 find "$TARGET_DIR" -depth -type d -name "* - *" 2>/dev/null |
@@ -84,9 +89,10 @@ while IFS= read -r dir; do
 
     prefix="${base%% - *}"
 
-    if [[ "$prefix" == www.* ]]; then
+    if [[ "$prefix" == www.* && "$base" == *" - "* ]]; then
         new_base="${base#* - }"
     else
+        echo "SKIP: $base"
         continue
     fi
 
@@ -105,9 +111,10 @@ while IFS= read -r file; do
 
     prefix="${base%% - *}"
 
-    if [[ "$prefix" != "$base" && "$prefix" != *"("* && "$prefix" != *")"* ]]; then
+    if [[ "$prefix" == www.* && "$base" == *" - "* ]]; then
         new_base="${base#* - }"
     else
+        echo "SKIP: $base"
         continue
     fi
 
