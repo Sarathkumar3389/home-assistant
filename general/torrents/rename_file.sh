@@ -73,11 +73,11 @@ fi
 echo
 echo "Total items to be renamed: $rename_count"
 
-read -p "Proceed with renaming? (y/n): " confirm
-if [[ "$confirm" != "y" ]]; then
-    echo "❌ Operation cancelled."
-    exit 0
-fi
+#read -p "Proceed with renaming? (y/n): " confirm
+#if [[ "$confirm" != "y" ]]; then
+#    echo "❌ Operation cancelled."
+#    exit 0
+#fi
 
 
 echo
