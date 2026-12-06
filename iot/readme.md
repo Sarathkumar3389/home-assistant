@@ -29,8 +29,8 @@
       Description=Run Battery Guard every minute
 
       [Timer]
-      OnBootSec=1min
-      OnUnitActiveSec=1min
+      OnBootSec=3min
+      OnUnitActiveSec=3min
       AccuracySec=5s
 
       [Install]
