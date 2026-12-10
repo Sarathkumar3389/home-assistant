@@ -66,6 +66,12 @@
             "device": "Vu TV Ethernet",
             "purpose": "Vu TV in Hall Ethernet"
         },
+	"firetv": {
+            "hostname": "fire-tv",
+            "ip": "192.168.0.70",
+            "device": "Fire TV Ethernet",
+            "purpose": "Fire TV in Hall Ethernet"
+        },
 
         "esp_test": {
             "hostname": "esp-test",
