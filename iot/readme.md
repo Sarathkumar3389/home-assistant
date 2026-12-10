@@ -50,7 +50,10 @@
    - Stop whenever automation goes to Home Assistant server
       systemctl --user disable --now battery-guard.timer
 
-
+   Step 5:
+      - Linux to start and keep your user's systemd manager running even when you haven't logged in.
+         sudo loginctl enable-linger sarathkumar
+         loginctl show-user sarathkumar -p Linger
 
 2. 
 
