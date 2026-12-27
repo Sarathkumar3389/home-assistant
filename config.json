@@ -53,11 +53,11 @@
             "purpose": "Home Assistant Display"
         },
 
-         "speaker": {
-            "hostname": "rpi3-speaker",
+         "POC-rpi4": {
+            "hostname": "rpi4-poc",
             "ip": "192.168.0.50",
-            "device": "Raspberry Pi 3",
-            "purpose": "Speaker / Relay Testing"
+            "device": "Raspberry Pi 4",
+            "purpose": "Speaker/Relay/AI POC Testing"
         },
 
        "vu_tv": {
