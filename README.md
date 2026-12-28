@@ -1,10 +1,30 @@
-# General Scripts
+# SSH Commands
+## Create config
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+touch ~/.ssh/config
+chmod 600 ~/.ssh/config
+### Create ssh key
+ssh-keygen -t ed25519
+
+## Create alias
+### Edit Config and Add the configuration
+nano ~/.ssh/config
+
+Host myserver
+    HostName 192.168.0.50
+    User pi
+    Port 22
+
+### Copy the ssh key to the remote 
+ssh-copy-id myserver
+
+
 # In order to avoid having to type your git password multiple times, you may set
 git config --global credential.helper 'cache --timeout=3600'
 
 # or, as we work with tokens, you can just go for permanent storage
 git config --global credential.helper store
-
 
 
 # Home-assistant
