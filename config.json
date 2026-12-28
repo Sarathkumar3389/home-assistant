@@ -26,69 +26,69 @@
             "purpose": "WORK Router with SIM"
         },
         "macbook": {
-            "hostname": "macbook",
+            "hostname": "mac",
             "ip": "192.168.0.10",
             "device": "MacBook (Frigate)",
             "purpose": "Laptop running Frigate services"
         },
 
        "homeassistant": {
-            "hostname": "rpi5haserver",
+            "hostname": "haserver",
             "ip": "192.168.0.30",
             "device": "Raspberry Pi 5",
             "purpose": "Home Assistant Server"
         },
 
          "rpi5desktop": {
-            "hostname": "rpi5desktop",
+            "hostname": "desktop",
             "ip": "192.168.0.20",
             "device": "Raspberry Pi 5",
             "purpose": "Desktop / Development system"
         },
 
         "display": {
-            "hostname": "rpi5display",
+            "hostname": "hadisplay",
             "ip": "192.168.0.40",
             "device": "Raspberry Pi 4",
             "purpose": "Home Assistant Display"
         },
 
          "POC-rpi4": {
-            "hostname": "rpi4-poc",
+            "hostname": "pi4poc",
             "ip": "192.168.0.50",
             "device": "Raspberry Pi 4",
             "purpose": "Speaker/Relay/AI POC Testing"
         },
 
        "vu_tv": {
-            "hostname": "vu-tv",
+            "hostname": "vutv",
             "ip": "192.168.0.60",
             "device": "Vu TV Ethernet",
             "purpose": "Vu TV in Hall Ethernet"
         },
 	"firetv": {
-            "hostname": "fire-tv",
+            "hostname": "firetv",
             "ip": "192.168.0.70",
             "device": "Fire TV Ethernet",
             "purpose": "Fire TV in Hall Ethernet"
         },
 
         "esp_test": {
-            "hostname": "esp-test",
+            "hostname": "esptest",
             "ip": "192.168.0.100",
             "device": "ESP WiFi Test",
             "purpose": "ESP development and testing"
         },
 
         "esp_motor": {
-            "hostname": "esp-motor",
+            "hostname": "espmotor",
             "ip": "192.168.0.101",
             "device": "ESP WiFi Motor Control",
             "purpose": "Motor control system"
         },
 
         "tapo_maccharger": {
-            "hostname": "tapo-maccharger",
+            "hostname": "tapomaccharger",
             "ip": "192.168.0.120",
             "device": "Tapo-110 Smart Plug",
             "purpose": "Macbook charger control",
@@ -97,7 +97,7 @@
         },
 
         "parking_camera": {
-            "hostname": "parking-cam",
+            "hostname": "parkingcam",
             "ip": "192.168.0.200",
             "device": "Parking Camera",
             "purpose": "CCTV / Parking surveillance"
