@@ -55,4 +55,10 @@ mkdir -p ~/.config/labwc
 grep -q "wlr-randr" ~/.config/labwc/autostart || echo "wlr-randr --output DSI-1 --transform 90 &" >> ~/.config/labwc/autostart
 
 
+# Type into the screen over SSH
+sudo apt update && sudo apt install -y wtype
+
+WAYLAND_DISPLAY=wayland-0 wtype "YOUR_HA_USERNAME" -k Tab
+
+WAYLAND_DISPLAY=wayland-0 wtype "YOUR_HA_PASSWORD" -k Return
 
