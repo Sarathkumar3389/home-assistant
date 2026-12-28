@@ -37,16 +37,5 @@ nano ~/.config/autostart/homeassistant.desktop
 
 DISPLAY=:0 pkill -9 chromium
 
-#--------------------- Making ip static
-sudo nmcli connection modify "Wired connection 1" \
-  ipv4.method manual \
-  ipv4.addresses 192.168.0.40/24 \
-  ipv4.gateway 192.168.0.1 \
-  ipv4.dns 192.168.0.1 \
-  ipv6.method ignore
-
-sudo reboot
-
-nmcli connection show "Wired connection 1" | grep ipv4.method
 
 
