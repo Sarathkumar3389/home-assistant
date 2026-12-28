@@ -1,6 +1,7 @@
 #!/bin/bash
 
-BACKLIGHT_PATH="/sys/class/backlight/10-0045"
+# BACKLIGHT_PATH="/sys/class/backlight/10-0045"
+BACKLIGHT_PATH=$(find /sys/class/backlight/ -mindepth 1 -maxdepth 1 | head -n 1)
 MAX_BRIGHTNESS=$(<"$BACKLIGHT_PATH/max_brightness")
 HALF_BRIGHTNESS=$((MAX_BRIGHTNESS / 2))
 BRIGHTNESS_OFF=0
@@ -26,7 +27,7 @@ CURRENT1=$MAX_BRIGHTNESS
 dimming=false
 
 set_brightness() {
-    echo "$1" | sudo tee "$BACKLIGHT_PATH/brightness" > /dev/null
+    echo "$1" > "$BACKLIGHT_PATH/brightness"
 }
 
 if [ ! -c "$TOUCH_DEVICE" ]; then
@@ -43,7 +44,7 @@ rm -f "$fifo"
 mkfifo "$fifo"
 
 # Start evtest in background writing to FIFO
-sudo evtest "$TOUCH_DEVICE" 2>/dev/null |
+evtest "$TOUCH_DEVICE" 2>/dev/null |
 grep --line-buffered -E "type +1 \(EV_KEY\), code +330 \(BTN_TOUCH\), value +1$" > "$fifo" &
 
 # Open FIFO for reading in a persistent FD
