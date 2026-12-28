@@ -28,12 +28,14 @@ sudo apt install -y chromium-browser unclutter
 
 
 mkdir -p ~/.config/autostart
-nano ~/.config/autostart/homeassistant.desktop
+
+    cat << 'EOF' > ~/.config/autostart/homeassistant.desktop
     [Desktop Entry]
     Type=Application
     Name=Home Assistant Kiosk
     Exec=sh -c "DISPLAY=:0 unclutter -idle 0 & chromium-browser --password-store=basic --noerrdialogs --disable-infobars --kiosk http://homeassistant.local:8123"
     X-GNOME-Autostart-enabled=true
+    EOF
 
 DISPLAY=:0 pkill -9 chromium
 
